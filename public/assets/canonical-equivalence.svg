@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 380" font-family="IBM Plex Sans, sans-serif">
+  <title>Canonical equivalence: one visible Bangla word, two code-point sequences</title>
+  <rect width="880" height="380" fill="#f6f5f1"/>
+  <text x="40" y="60" font-size="26" font-weight="600" fill="#141414">Same word, two valid encodings</text>
+  <text x="40" y="120" font-size="20" fill="#141414">Form A · precomposed</text>
+  <text x="300" y="120" font-family="IBM Plex Mono, monospace" font-size="20" fill="#141414">U+09B9  U+09DF</text>
+  <text x="640" y="120" font-family="IBM Plex Mono, monospace" font-size="18" fill="#6e6d69">6 bytes</text>
+  <text x="40" y="190" font-size="20" fill="#141414">Form B · decomposed (NFC)</text>
+  <text x="300" y="190" font-family="IBM Plex Mono, monospace" font-size="20" fill="#b0503a">U+09B9  U+09AF  U+09BC</text>
+  <text x="640" y="190" font-family="IBM Plex Mono, monospace" font-size="18" fill="#b0503a">9 bytes (+3)</text>
+  <rect x="40" y="230" width="300" height="46" rx="23" fill="#dceadd" stroke="#4c8557" stroke-width="2"/>
+  <text x="190" y="260" text-anchor="middle" font-size="19" font-weight="600" fill="#4c8557">≡ canonically equivalent</text>
+  <text x="40" y="330" font-size="17" fill="#6e6d69">Visually identical to readers; structurally different to subword tokenizers.</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#161616"/>
+  <text x="32" y="30" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="15" fill="#fafafa">U+</text>
+  <path d="M14 40 H50" stroke="#3b6c9e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M14 50 H30 M36 50 H50" stroke="#b0503a" stroke-width="4" stroke-linecap="round"/>
+</svg>

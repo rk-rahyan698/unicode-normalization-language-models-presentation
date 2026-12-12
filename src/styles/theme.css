@@ -1,0 +1,163 @@
+/* ============================================================
+   Theme — black-and-white academic identity of Version 2.0
+   ============================================================ */
+:root {
+  --bg: #f6f5f1;          /* off-white */
+  --paper: #ffffff;
+  --card: #efeee9;
+  --ink: #141414;         /* primary text */
+  --ink-2: #3d3d3d;
+  --muted: #6e6d69;       /* secondary */
+  --line: #d6d4cc;
+  --line-2: #b9b7ae;
+  --charcoal: #161616;    /* chapter dividers */
+  --charcoal-2: #2a2a2a;
+  --blue: #3b6c9e;        /* technical highlight */
+  --blue-soft: #dbe6f1;
+  --red: #b0503a;         /* problematic state */
+  --red-soft: #f3ddd6;
+  --green: #4c8557;       /* successful state */
+  --green-soft: #dceadd;
+  --ease: cubic-bezier(.22, .7, .2, 1);
+  --t: 480ms;
+
+  --sans: 'IBM Plex Sans', 'Noto Sans Bengali', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'Noto Sans Bengali', ui-monospace, monospace;
+  --bn: 'Noto Sans Bengali', 'IBM Plex Sans', sans-serif;
+}
+
+html, body { background: var(--bg); }
+.reveal-viewport { background: var(--bg); }
+.reveal { font-family: var(--sans); color: var(--ink); font-size: 30px; }
+.reveal .slides { text-align: left; }
+.reveal .slides > section { padding: 0; height: 100%; box-sizing: border-box; }
+.reveal .slides section { line-height: 1.35; }
+.reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+  font-family: var(--sans); color: var(--ink); text-transform: none;
+  letter-spacing: -0.015em; margin: 0; font-weight: 600;
+}
+.reveal p { margin: 0; }
+.reveal b, .reveal strong { font-weight: 600; }
+.reveal a { color: var(--blue); }
+.mono { font-family: var(--mono); }
+.bn { font-family: var(--bn); }
+
+/* ----- Reveal chrome ----- */
+.reveal .progress { height: 5px; color: var(--ink); background: rgba(0,0,0,.06); }
+.reveal .controls { color: var(--ink); bottom: 22px; right: 26px; }
+.reveal .slide-number a { text-decoration: none; color: inherit; }
+.reveal .slide-number {
+  background: transparent; color: var(--muted); font-family: var(--mono);
+  font-size: 15px; right: 120px; bottom: 26px; letter-spacing: .05em;
+}
+.reveal.dark-slide .controls, .reveal.dark-slide .slide-number { color: #9a9a9a; }
+
+/* ----- Slide frame ----- */
+.frame {
+  position: absolute; inset: 0; padding: 62px 96px 120px; box-sizing: border-box;
+  display: flex; flex-direction: column;
+}
+.kicker {
+  font-family: var(--mono); font-size: 18px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted);
+}
+.reveal h2.title { font-size: 58px; margin-top: 12px; font-weight: 600; }
+.sh { margin-bottom: 34px; }
+.body { flex: 1; min-height: 0; position: relative; }
+
+.caption {
+  position: absolute; left: 96px; right: 300px; bottom: 34px;
+  font-size: 23px; color: var(--ink-2); min-height: 32px;
+  display: flex; align-items: center; gap: 14px;
+  transition: opacity 220ms var(--ease), transform 220ms var(--ease);
+}
+.caption::before {
+  content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--blue); flex: none;
+}
+.caption.swap { opacity: 0; transform: translateY(6px); }
+.caption:empty { display: none; }
+.caption .tag {
+  font-family: var(--mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+  border: 1px solid currentColor; padding: 2px 8px; border-radius: 4px; color: var(--muted);
+}
+
+/* ----- Typographic components ----- */
+.bullets { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; font-size: 27px; }
+.bullets li { position: relative; padding-left: 26px; color: var(--ink-2); }
+.bullets li::before {
+  content: ''; position: absolute; left: 0; top: .6em; width: 9px; height: 9px; background: var(--ink); border-radius: 50%;
+}
+.bullets li b { color: var(--ink); }
+.bullets.sm { font-size: 24px; gap: 13px; }
+.bullets.xs { font-size: 21px; gap: 10px; }
+
+.card {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 26px 28px;
+}
+.card.soft { background: var(--card); border-color: transparent; }
+.card.dark { background: var(--charcoal); color: #eee; border-color: var(--charcoal); }
+.card.dark h3, .card.dark b { color: #fff; }
+.card h3 { font-size: 27px; margin-bottom: 10px; }
+.label {
+  font-family: var(--mono); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+  border: 1px solid var(--line-2); font-size: 20px; background: var(--paper); white-space: nowrap;
+}
+.chip.blue { border-color: var(--blue); color: var(--blue); background: var(--blue-soft); }
+.chip.red { border-color: var(--red); color: var(--red); background: var(--red-soft); }
+.chip.green { border-color: var(--green); color: var(--green); background: var(--green-soft); }
+.chip.ink { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.status {
+  display: inline-block; font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: 4px; border: 1px dashed var(--muted); color: var(--muted);
+}
+.status.pilot { border-style: solid; border-color: var(--blue); color: var(--blue); }
+.status.expected { border-color: var(--muted); }
+.status.hyp { border-color: var(--red); color: var(--red); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; height: 100%; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.split { display: grid; grid-template-columns: 1.02fr 1fr; gap: 56px; height: 100%; }
+.split.wide-r { grid-template-columns: .82fr 1.18fr; }
+.split.wide-l { grid-template-columns: 1.2fr .8fr; }
+.stage { position: relative; width: 100%; height: 100%; }
+.stage svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* ----- SVG typography ----- */
+svg text { font-family: var(--sans); }
+:where(svg text:not([fill])) { fill: var(--ink); }
+svg .t-mono { font-family: var(--mono); }
+svg .t-bn { font-family: var(--bn); }
+svg .t-muted { fill: var(--muted); }
+svg .t-blue { fill: var(--blue); }
+svg .t-red { fill: var(--red); }
+svg .t-green { fill: var(--green); }
+svg .t-white { fill: #fff; }
+svg .box { fill: var(--paper); stroke: var(--ink); stroke-width: 2; }
+svg .box-soft { fill: var(--card); stroke: var(--line); stroke-width: 1.5; }
+svg .box-dark { fill: var(--charcoal); stroke: var(--charcoal); }
+svg .box-blue { fill: var(--blue-soft); stroke: var(--blue); stroke-width: 2; }
+svg .box-red { fill: var(--red-soft); stroke: var(--red); stroke-width: 2; }
+svg .box-green { fill: var(--green-soft); stroke: var(--green); stroke-width: 2; }
+svg .wire { fill: none; stroke: var(--ink); stroke-width: 2.2; }
+svg .wire-muted { fill: none; stroke: var(--line-2); stroke-width: 2; }
+svg .wire-blue { fill: none; stroke: var(--blue); stroke-width: 2.6; }
+svg .wire-red { fill: none; stroke: var(--red); stroke-width: 2.6; }
+svg .wire-green { fill: none; stroke: var(--green); stroke-width: 2.6; }
+svg .dashed { stroke-dasharray: 9 7; }
+svg .grid-line { stroke: var(--line); stroke-width: 1; }
+
+/* ============================================================
+   Dark slides (title, chapter dividers, closing)
+   ============================================================ */
+.reveal .slides > section.dark { color: #eee; }
+.dark-bg { position: absolute; inset: 0; background: var(--charcoal); }
+.dark .kicker { color: #9b9b96; }
+.dark h1, .dark h2 { color: #fafafa; }
+.dark .rule { width: 84px; height: 4px; background: #fafafa; margin: 34px 0; }
+.dark .sub { color: #cfcfcb; font-size: 30px; max-width: 1180px; line-height: 1.4; }
+.dark .meta { color: #9b9b96; font-size: 22px; line-height: 1.7; }
+.dark svg text { fill: #ddd; }

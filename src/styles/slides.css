@@ -1,0 +1,141 @@
+/* ============================================================
+   Per-slide layouts
+   ============================================================ */
+
+/* ----- Title / dividers / closing ----- */
+.title-frame { justify-content: center; padding: 0 120px; }
+.title-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 60px; }
+.reveal h1.hero { font-size: 92px; line-height: 1.04; margin-top: 22px; font-weight: 600; letter-spacing: -.025em; }
+.title-mark { width: 100%; height: auto; }
+.divider-frame { justify-content: center; padding: 0 160px; }
+.divider-frame .hero { font-size: 104px; }
+.div-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 80px; color: #bdbdb8; font-size: 25px; }
+.div-list li { padding: 7px 0; break-inside: avoid; }
+.div-list .mono { color: #77756f; margin-right: 18px; font-size: 20px; }
+.center-frame { justify-content: center; align-items: center; text-align: center; }
+.center { text-align: center; }
+.center-frame .sub { margin: 0 auto; }
+
+/* ----- Slide 3 — Motivation ----- */
+.motiv { display: grid; grid-template-columns: 1.45fr .55fr; gap: 48px; height: 100%; }
+.chart-card { position: relative; padding: 30px 34px; }
+.chart-card > svg { width: 100%; height: auto; }
+.fert { margin-top: 14px; display: grid; gap: 6px; }
+.fert-row { display: flex; align-items: center; gap: 14px; font-size: 40px; }
+.fert-row .red-num { color: var(--red); font-weight: 600; }
+.fert-row .unit { font-size: 20px; color: var(--muted); }
+.evid { position: absolute; top: 24px; right: 28px; }
+.motiv-bullets { align-content: center; }
+
+/* ----- Slide 4 — Vision ----- */
+.vision { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto auto; gap: 26px 64px; }
+.vision .col-head { font-size: 26px; font-weight: 600; padding-top: 16px; border-top: 4px solid var(--ink); margin-bottom: 18px; }
+.vision .col-head.muted { border-top-color: var(--muted); }
+.vision .ico { margin-right: 8px; }
+.stat-row { display: flex; gap: 40px; margin-top: 18px; }
+.stat-row div { display: grid; }
+.stat-row b { font-size: 54px; font-weight: 500; }
+.stat-row > div > span { font-size: 17px; color: var(--muted); }
+.rq-strip { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
+.rq { flex: 1; border: 1.5px solid var(--ink); border-radius: 8px; padding: 12px 16px; font-size: 23px; background: var(--paper); }
+.rq .mono { display: block; font-size: 15px; color: var(--blue); font-weight: 600; }
+.rq-arrow { color: var(--muted); font-size: 22px; }
+.timeline { grid-column: 1 / -1; width: 100%; height: auto; }
+
+/* ----- Slide 5 — Outcome ----- */
+.outcome { display: grid; gap: 40px; }
+.stats4 { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); padding: 20px 0; }
+.stats4 div { display: grid; justify-items: center; border-right: 1px solid var(--line); }
+.stats4 div:last-child { border-right: 0; }
+.stats4 b { font-size: 76px; font-weight: 500; line-height: 1.05; }
+.stats4 > div > span { font-size: 20px; color: var(--muted); }
+.flow { width: 100%; height: auto; }
+
+/* ----- Slide 6 — Contribution ----- */
+.contrib { display: grid; gap: 34px; }
+.contrib .card { padding: 30px 32px; }
+.contrib .card h3 { font-size: 30px; }
+.contrib .card .num { font-size: 26px; color: var(--muted); margin-bottom: 10px; }
+.contrib .card p { font-size: 23px; color: var(--ink-2); }
+.spectrum { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.sp { border-left: 6px solid var(--line-2); padding: 10px 16px; background: var(--paper); border-radius: 4px; display: grid; gap: 4px; }
+.sp b { font-size: 23px; } .sp span { font-size: 19px; color: var(--muted); }
+.sp.red { border-left-color: var(--red); } .sp.blue { border-left-color: var(--blue); background: var(--blue-soft); }
+.sp.muted { border-left-color: var(--muted); }
+
+/* ----- Slide 8 — Variants ----- */
+#variants-stage { height: 100%; }
+.v-bullets { position: absolute; right: 0; top: 440px; width: 500px; }
+
+/* ----- Slide 9 — Paired ----- */
+.m3-side { display: grid; gap: 14px; align-content: start; }
+.card.mini { padding: 14px 20px; }
+.card.mini h3 { font-size: 21px; margin-bottom: 4px; display: flex; gap: 10px; align-items: center; }
+.card.mini p { font-size: 18px; color: var(--ink-2); }
+.card.mini .ico { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 6px; background: var(--ink); color: #fff; font-size: 17px; }
+
+/* ----- Slide 10 — Probing ----- */
+.m4 { grid-template-columns: 1.35fr .65fr; gap: 40px; }
+.m4-side { display: grid; gap: 22px; align-content: start; }
+.align-card { font-size: 20px; padding: 18px 22px; line-height: 1.4; }
+
+/* ----- Slide 11 — Statistics ----- */
+.m5 { grid-template-columns: .72fr 1.28fr; }
+.stat-panels { position: relative; height: 100%; }
+.stat-panels .panel { position: absolute; inset: 0 0 auto 0; padding: 36px 42px; display: grid; gap: 24px; }
+.stat-panels .label { font-size: 18px; }
+.stat-panels .panel svg { width: 100%; height: auto; }
+.mcn { display: grid; grid-template-columns: 180px 220px 220px; gap: 10px; font-size: 24px; margin-top: 6px; }
+.mcn .h { color: var(--muted); align-self: center; font-size: 21px; }
+.mcn .c { border: 2px solid var(--ink); border-radius: 8px; height: 100px; display: grid; place-items: center; font-family: var(--mono); font-size: 30px; }
+.mcn .c.disc { border-color: var(--red); background: var(--red-soft); color: var(--red); font-weight: 600; }
+.formula { font-size: 30px; }
+.formula.big { font-size: 28px; line-height: 1.6; }
+.formula .re { color: var(--ink); }
+.small { font-size: 22px; color: var(--ink-2); line-height: 1.4; }
+.me-chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.me-chips .chip { font-size: 22px; }
+.power { border-collapse: collapse; width: 100%; font-size: 28px; }
+.power th { text-align: left; font-weight: 600; border-bottom: 2px solid var(--ink); padding: 12px 10px; font-size: 22px; }
+.power td { padding: 18px 10px; border-bottom: 1px solid var(--line); }
+
+/* ----- Slides 12–16 — Literature ----- */
+.papers { align-items: stretch; }
+.card.paper { display: flex; flex-direction: column; gap: 18px; padding: 30px 30px 22px; min-height: 560px; }
+.paper-head h3 { font-size: 28px; margin: 0; line-height: 1.2; }
+.pn { color: var(--muted); font-size: 21px; }
+.cite { font-size: 17px; color: var(--muted); margin-top: 6px; }
+.card.paper .bullets { font-size: 23px; gap: 16px; flex: 1; align-content: start; }
+.src { font-size: 15px; color: var(--blue); text-decoration: none; line-height: 1.35; border-top: 1px solid var(--line); padding-top: 10px; }
+.src:hover { text-decoration: underline; }
+.prows { border-top: 3px solid var(--ink); }
+.prow { display: grid; grid-template-columns: .34fr .66fr; gap: 40px; padding: 30px 0; border-bottom: 1px solid var(--line-2); }
+.prow h3 { font-size: 28px; margin: 0; }
+.prow-body { display: grid; gap: 12px; font-size: 24px; color: var(--ink-2); }
+.prow-id .src { border: 0; padding: 0; display: inline-block; margin-top: 8px; }
+.lens { display: flex; gap: 14px; margin-top: 30px; font-size: 22px; align-items: center; }
+.lens::before { content: 'Lens for this thesis'; font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 6px; }
+
+/* ----- Slide 17 — Matrix ----- */
+.matrix-card { padding: 30px; align-self: start; }
+.matrix { width: 100%; border-collapse: collapse; font-size: 24px; }
+.matrix th { text-align: left; border-bottom: 2px solid var(--ink); padding: 12px 12px; font-size: 20px; }
+.matrix td { padding: 16px 12px; border-bottom: 1px solid var(--line); }
+.matrix td.hit, .matrix td.miss { transition: background-color var(--t) var(--ease); }
+.matrix tr.ours td { background: var(--ink); color: #fff; font-weight: 600; }
+.matrix tr.ours.on td.hit { background: var(--ink); color: #9fd3a8; }
+.legend { margin-top: 16px; font-size: 16px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.legend .sw { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+.legend .sw.hit { background: var(--green-soft); border: 1px solid var(--green); }
+.legend .sw.miss { background: var(--card); border: 1px solid var(--line-2); margin-left: 16px; }
+section[data-step="4"] .matrix tr:not(.ours) td.hit,
+section[data-step="5"] .matrix tr:not(.ours) td.hit { background: var(--green-soft); }
+
+/* ----- Slide 18 — Bridge ----- */
+.bridge { display: grid; gap: 18px; }
+.bridge-head { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 20px; }
+.bridge-row { display: grid; grid-template-columns: 1fr 120px 1fr; gap: 20px; align-items: center; }
+.bridge-row .card { padding: 22px 26px; font-size: 24px; min-height: 104px; display: block; line-height: 1.35; }
+.bridge-row .card.soft { color: var(--ink-2); }
+.bridge-row .arrow { width: 120px; height: 40px; }
+.bridge-row.cur .appc { box-shadow: 0 0 0 4px var(--blue-soft); }

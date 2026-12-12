@@ -1,0 +1,42 @@
+/* ----- Slide menu ----- */
+.menu-btn {
+  position: fixed; left: 18px; bottom: 16px; z-index: 40; width: 44px; height: 44px; border-radius: 10px;
+  border: 1px solid var(--line); background: rgba(255,255,255,.85); color: var(--ink); cursor: pointer;
+  display: grid; place-items: center; backdrop-filter: blur(6px);
+}
+.menu-btn:hover { background: #fff; }
+body.on-dark .menu-btn { background: rgba(40,40,40,.8); color: #ddd; border-color: #444; }
+
+.menu {
+  position: fixed; left: 0; top: 0; bottom: 0; width: min(440px, 92vw); z-index: 50; overflow-y: auto;
+  background: var(--paper); border-right: 1px solid var(--line); box-shadow: 12px 0 40px rgba(0,0,0,.12);
+  font-family: var(--sans); color: var(--ink); padding: 22px 0 30px;
+}
+.menu[hidden] { display: none; }
+.menu h2 { font-size: 17px; font-family: var(--mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin: 18px 24px 6px; font-weight: 500; }
+.menu .top { display: flex; justify-content: space-between; align-items: center; padding: 0 18px 0 24px; }
+.menu .top strong { font-size: 18px; }
+.menu .close { border: 0; background: none; font-size: 26px; cursor: pointer; color: var(--muted); }
+.menu a.item {
+  display: flex; gap: 14px; padding: 8px 24px; font-size: 16px; color: var(--ink); text-decoration: none; line-height: 1.3;
+}
+.menu a.item:hover { background: var(--card); }
+.menu a.item.current { background: var(--blue-soft); }
+.menu a.item .n { font-family: var(--mono); color: var(--muted); width: 26px; flex: none; }
+.menu .tools { padding: 8px 24px; display: grid; gap: 10px; font-size: 15px; }
+.menu .tools label { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.menu .tools a, .menu .tools button.linkish {
+  color: var(--blue); background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-align: left; text-decoration: underline;
+}
+.menu kbd {
+  font-family: var(--mono); font-size: 13px; border: 1px solid var(--line-2); border-bottom-width: 2px;
+  border-radius: 4px; padding: 1px 6px; background: var(--bg);
+}
+.menu .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 4px 24px; font-size: 14px; color: var(--ink-2); }
+
+/* ----- Small screens: slides scale automatically (Reveal), only chrome adapts ----- */
+@media (max-width: 700px) {
+  .reveal .slide-number { right: 70px; bottom: 14px; }
+  .menu-btn { width: 38px; height: 38px; left: 10px; bottom: 10px; }
+}

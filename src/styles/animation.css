@@ -1,0 +1,70 @@
+/* ============================================================
+   Build-step animation primitives
+   Elements declare when they appear with data-s="k" (visible from step k),
+   data-x="k" (exit/fade out from step k), data-dim="k" (recede from step k),
+   data-cur="a-b" (emphasised while a <= step <= b). The engine toggles classes;
+   all motion lives here so reduced-motion can switch it off in one place.
+   ============================================================ */
+[data-s] {
+  opacity: 0;
+  transition: opacity var(--t) var(--ease), transform var(--t) var(--ease), fill var(--t) var(--ease),
+              stroke var(--t) var(--ease), background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+[data-s].on { opacity: 1; }
+[data-s].up { transform: translateY(18px); }
+[data-s].up.on { transform: none; }
+[data-s].left { transform: translateX(-26px); }
+[data-s].left.on { transform: none; }
+[data-s].pop { transform: scale(.86); transform-box: fill-box; transform-origin: center; }
+[data-s].pop.on { transform: none; }
+
+[data-x] { transition: opacity var(--t) var(--ease), transform var(--t) var(--ease); }
+[data-x].gone { opacity: 0 !important; pointer-events: none; }
+
+[data-dim] { transition: opacity var(--t) var(--ease), filter var(--t) var(--ease); }
+[data-dim].dim { opacity: .5 !important; }
+
+[data-cur] { transition: color var(--t) var(--ease), opacity var(--t) var(--ease), background-color var(--t) var(--ease); }
+.bullets [data-cur][data-s].on { opacity: .6; }
+.bullets [data-cur][data-s].on.cur { opacity: 1; }
+.bullets [data-cur].cur::before { background: var(--blue); }
+
+/* SVG path drawing: --len is measured at mount */
+.draw {
+  stroke-dasharray: var(--len, 2000);
+  stroke-dashoffset: var(--len, 2000);
+  transition: stroke-dashoffset 650ms var(--ease), opacity 300ms var(--ease);
+}
+.draw.on { stroke-dashoffset: 0; }
+.draw.dashed.on { stroke-dasharray: 9 7; }
+
+/* Bars that grow from a baseline (width set via --w) */
+.bar-fill { transform-box: fill-box; transform-origin: left center; transform: scaleX(0);
+  transition: transform 650ms var(--ease); }
+.bar-fill.on { transform: scaleX(1); }
+.vbar { transform-box: fill-box; transform-origin: center bottom; transform: scaleY(0);
+  transition: transform 650ms var(--ease); }
+.vbar.on { transform: scaleY(1); }
+
+/* Moving tokens: translate along x/y using CSS vars */
+.mover { transition: transform 650ms var(--ease), opacity 300ms var(--ease); }
+
+/* Instant state application (slide entry, state restoration) */
+.instant, .instant * { transition: none !important; }
+
+/* Reduced motion: state changes still happen, but without movement */
+html.rm *, html.rm *::before, html.rm *::after {
+  transition-duration: 1ms !important; animation-duration: 1ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-ok) *, html:not(.motion-ok) *::before { transition-duration: 1ms !important; }
+}
+
+/* Print / PDF export: show the final state of every build */
+/* (the engine jumps every slide to its last build; transitions are disabled) */
+html.print-pdf *, html.print-pdf *::before { transition: none !important; }
+html.print-pdf .menu-btn { display: none; }
+/* Reveal's print layout sizes sections to their content; our frames are absolutely
+   positioned, so pin every section to the full 1920×1080 canvas. */
+html.print-pdf .reveal .slides .pdf-page > section,
+html.print-pdf .reveal .slides > section { height: 1080px !important; min-height: 1080px !important; width: 1920px !important; top: 0 !important; }

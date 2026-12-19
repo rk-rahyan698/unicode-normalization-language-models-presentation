@@ -14,7 +14,7 @@ are exactly those of Version 2.0.
 | 1 | Title (`title`) | — dark title, running example হয় with both code-point sequences |
 | 2 | Problem Statement (`problem-statement`) | **Signature.** 1 Form A code points + bytes · 2 Form B (+3 bytes) · 3 canonical equivalence; differing code points outlined · 4 unnormalized tokenizer → different token IDs (schematic) · 5 NFC maps A → B (U+09DF is a composition exclusion) vs 97.4% news usage · 6 stakeholders, urgency |
 | 3 | Motivation (`motivation`) | 1 GPT-4o / DeepSeek-V3 / BLOOM-TituLLM 100% · 2 XLM-R 48% · 3 Qwen3 0% + fertility counter 7.64 → 8.84 · 4 real-world mixing · 5 inspiration |
-| 4 | Vision and Scope (`vision-and-scope`) | vision · coverage counters · RQ1–RQ5 · boundaries · timeline path |
+| 4 | Vision and Scope (`vision-and-scope`) | vision · coverage counters · RQ1–RQ5 · boundaries |
 | 5 | Project Outcome (`project-outcome`) | stat counters · generator → audit → guide flow · pilot readiness |
 | 6 | Project Contribution (`project-contribution`) | three contribution cards · perturbation spectrum (typos / homoglyphs / segmentation / this proposal) · insight · impact |
 

@@ -137,8 +137,7 @@ export const vision = {
     'Long-term vision: LLM pipelines that behave the same whatever the encoding.',
     'Coverage: ~20 languages and scripts, 20 tokenizers, 12 open-weight models (1B–12B).',
     'Five research questions follow the text from corpus to model internals to a policy.',
-    'Boundaries: only canonical equivalence and stray zero-width marks — not typos or homoglyphs.',
-    'Timeline: full empirical study by May 2027; thesis defense in October 2027.'
+    'Boundaries: only canonical equivalence and stray zero-width marks — not typos or homoglyphs.'
   ],
   html: frame({
     kicker: K, title: 'Vision and Scope',
@@ -162,14 +161,13 @@ export const vision = {
         <ul class="bullets sm">
           ${li('Canonical Focus', 'Restricted to Unicode canonical equivalence and stray zero-width marks—not typos or homoglyphs.', { s: 4 })}
           ${li('Model Scale', 'Evaluates open-weight 1B–12B models to enable layer-wise hidden-state probing.', { s: 4 })}
-          ${li('Timeline', 'Full empirical study completes May 2027; thesis defense in October 2027.', { s: 5 })}
         </ul>
       </div>
       <div class="rq-strip" data-s="3">
         ${rqs.map(([k, v], i) => `<div class="rq up" data-s="3" style="transition-delay:${i * 90}ms"><span class="mono">${k}</span>${v}</div>`).join('<span class="rq-arrow">→</span>')}
       </div>
     </div>`
-  }) + notes('“Nov 2026 — proposal & pilot” comes from the title slide date; the other two milestones are stated on this slide in Version 2.0.')
+  })
 };
 
 /* ---------- Slide 5 — Project Outcome ---------- */

@@ -168,12 +168,6 @@ export const vision = {
       <div class="rq-strip" data-s="3">
         ${rqs.map(([k, v], i) => `<div class="rq up" data-s="3" style="transition-delay:${i * 90}ms"><span class="mono">${k}</span>${v}</div>`).join('<span class="rq-arrow">→</span>')}
       </div>
-      <svg class="timeline" viewBox="0 0 1700 110" data-s="5">
-        <path d="M40 40 H1660" class="wire draw" data-s="5"/>
-        ${[[40, 'Nov 2026', 'Proposal & pilot'], [850, 'May 2027', 'Full empirical study complete'], [1660, 'Oct 2027', 'Thesis defense']].map(([x, d, t], i) => `
-          <g data-s="5" class="pop" style="transition-delay:${200 + i * 160}ms"><circle cx="${x}" cy="40" r="11" fill="${i === 2 ? 'var(--ink)' : 'var(--paper)'}" stroke="var(--ink)" stroke-width="3"/>
-          <text x="${x}" y="88" text-anchor="${i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}" style="font-size:21px"><tspan class="t-mono" style="font-weight:600">${d}</tspan>  ·  ${t}</text></g>`).join('')}
-      </svg>
     </div>`
   }) + notes('“Nov 2026 — proposal & pilot” comes from the title slide date; the other two milestones are stated on this slide in Version 2.0.')
 };

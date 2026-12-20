@@ -111,5 +111,5 @@ while the repository is private, so CI stays green.
 - All statistics, terminology and the 15 references come from Version 2.0.
 - Graphics are labelled by evidence type: **pilot evidence** (slide 3, 7), **illustrative /
   schematic** (token IDs on slide 2, aggregate panels on slide 9, convergence curves on
-  slide 10 — an expected pattern, not a result), and **example values** (Holm p-values on slide 11).
+  slide 10 — an expected pattern, not a result).
 - Items flagged for author review are listed in `docs/PRESENTATION.md`.

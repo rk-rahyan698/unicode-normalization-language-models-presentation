@@ -139,3 +139,14 @@ section[data-step="5"] .matrix tr:not(.ours) td.hit { background: var(--green-so
 .bridge-row .card.soft { color: var(--ink-2); }
 .bridge-row .arrow { width: 120px; height: 40px; }
 .bridge-row.cur .appc { box-shadow: 0 0 0 4px var(--blue-soft); }
+
+/* ----- Slide 11 — Method 5, plain-language list ----- */
+.plain-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; max-width: 1560px; }
+.plain-list li { display: grid; grid-template-columns: 56px 1fr; gap: 22px; align-items: start; }
+.plain-list .n { width: 46px; height: 46px; border-radius: 50%; background: var(--ink); color: #fff;
+  display: grid; place-items: center; font-size: 22px; margin-top: 2px; }
+.plain-list b { font-size: 29px; color: var(--ink); }
+.plain-list p { font-size: 24px; color: var(--ink-2); margin-top: 4px; line-height: 1.4; }
+.plain-list li.on:not(.cur) { opacity: .7; }
+.plain-list li.cur .n { background: var(--blue); }
+.plain-list p b { font-size: inherit; }

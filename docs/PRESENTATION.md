@@ -26,7 +26,7 @@ are exactly those of Version 2.0.
 | 8 | Method 2 (`method-2-variant-generator`) | **Signature.** Sentence তোমার বাড়ি কোথায়? → Forms 1–5 appear one by one with changed code points marked red · dots enter Byte-level BPE, SentencePiece (NFKC), NFC-enabled lanes · dots merge into the number of distinct inputs each front-end sees (computed live: 5 / 2 / 2) · RQ2 metrics |
 | 9 | Method 3 (`method-3-paired-evaluation`) | **Signature.** benchmarks · Form A and Form B of one item enter the same model · answers compared · accuracy drop Δ · consistency κ grid · dual scoring · memorization check |
 | 10 | Method 4 (`method-4-hidden-state-probing`) | **Signature.** sub-tokens (2 vs 3) · embeddings · activations flow through shared layers · pooled hidden state per layer + span alignment · cosine similarity at one layer · expected curve for frequent words · rare words (dashed) · role in study |
-| 11 | Method 5 (`method-5-statistics`) | McNemar 2×2 (discordant cells) · paired bootstrap CI · Holm step-down · mixed-effects formula · random effects · log-likelihood preference · power table counters |
+| 11 | Method 5 (`method-5-statistics`) | Plain-language slide, no diagrams: five questions revealed one by one — is the difference real (McNemar, paired bootstrap)? · too many tests (Holm)? · what causes the drop (mixed-effects regression)? · which encoding to use (RQ5)? · is the study big enough (power)? |
 
 ## Chapter 2B — Literature Review (3 papers per slide)
 
@@ -48,7 +48,6 @@ covers and what it leaves open for this thesis. Every card links to the verified
 | Pilot evidence | measured in the pilot studies reported in Version 2.0 | slides 2, 3, 5, 7 |
 | Schematic | illustrates a mechanism, no data | token IDs (2), sub-tokens (10) |
 | Illustrative | expected pattern / placeholder for results that do not exist yet | aggregate panels (9), convergence curves (10) |
-| Example values | made-up inputs to show how a procedure works | Holm p-values (11) |
 | Computed live | derived in the browser from Unicode itself | code points, bytes, normalization results (2, 7, 8) |
 
 ## Items flagged for author review
@@ -69,5 +68,5 @@ covers and what it leaves open for this thesis. Every card links to the verified
    as “pooling rule to confirm”.
 7. **SentencePiece lane (slide 8).** The live demo uses plain NFKC. SentencePiece’s default
    `nmt_nfkc` rule set adds extra mappings, so real tokenizers still need auditing (RQ2).
-8. **Power table (slide 11).** Values match the McNemar approximation
+8. **Power analysis (slide 11).** Values match the McNemar approximation
    Δ ≈ (z₀.₉₇₅ + z₀.₈)·√(p_d / n): 2.80·√(0.05/900) = 2.1 pts; 2.80·√(0.05/18,000) = 0.47 pts. ✓
